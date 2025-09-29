@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id             Int          @id @default(autoincrement())
+  name           String
+  price          Float
+  imageUrl       String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  entrepreneurId Int
+  entrepreneur   Entrepreneur @relation(fields: [entrepreneurId], references: [id])
+}
+
+model Entrepreneur {
+  id           Int       @id @default(autoincrement())
+  name         String
+  description  String?
+  profileImage String?
+  tiktokLink   String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  products     Product[]
+  user         User?     @relation(fields: [userId], references: [id])
+  userId       Int?      @unique
+}
+
+model User {
+  id           Int          @id @default(autoincrement())
+  username     String       @unique
+  email        String       @unique
+  password     String
+  entrepreneur Entrepreneur?
+  createdAt    DateTime     @default(now())
+}
